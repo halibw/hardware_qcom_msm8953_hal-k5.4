@@ -57,6 +57,7 @@ target_board_platform_cc_library_shared {
     include_dirs: select(soong_config_variable("qtidisplay", "target_kernel_version"), {
         "4.14": libion_include_dirs,
         "4.19": libion_include_dirs,
+        "5.4": libion_include_dirs,
         default: [],
     }),
     shared_libs: [
@@ -67,6 +68,7 @@ target_board_platform_cc_library_shared {
     ] + select(soong_config_variable("qtidisplay", "target_kernel_version"), {
         "4.14": ["libion"],
         "4.19": ["libion"],
+        "5.4": ["libion"],
         default: [],
     }),
     cflags: [
